@@ -1,0 +1,167 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH02PE02 Test
+      id: ch02pe02-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE02 Test
+        setup-command: g++ CH02PE02.cpp -o test
+        command: "./test"
+        input: ''
+        expected-output: |-
+          CCCCCCCCC       ++              ++
+          CC              ++              ++
+          CC        ++++++++++++++  +++++++++++++++
+          CC        ++++++++++++++  +++++++++++++++
+          CC              ++              ++
+          CCCCCCCCC       ++              ++
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE04 Test
+      id: ch02pe04-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE04 Test
+        setup-command: g++ CH02PE04.cpp -o test
+        command: "./test"
+        input: ''
+        expected-output: "num1 = 75.35  \nnum2 = -35.56  \nnum3 = 15.76  \naverage
+          = 18.5167"
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE06 Test
+      id: ch02pe06-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE06 Test
+        setup-command: g++ CH02PE06.cpp -o test
+        command: "./test"
+        input: |-
+          John
+          5
+        expected-output: Hello, John! On Saturday, you need to study 5 hours for the
+          exam.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE10 Test
+      id: ch02pe10-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE10 Test
+        setup-command: g++ CH02PE10.cpp -o test
+        command: "./test"
+        input: 1.2 2.4 -4.6 6.8 8.1
+        expected-output: The sum of the numbers to the nearest integer = 14
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE12 Test 1
+      id: ch02pe12-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE12 Test 1
+        setup-command: g++ CH02PE12.cpp -o test
+        command: "./test"
+        input: '9630'
+        expected-output: The equivalent time in hours:minutes:seconds = 2:40:30
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE12 Test 2
+      id: ch02pe12-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE12 Test 2
+        setup-command: g++ CH02PE12.cpp -o test
+        command: "./test"
+        input: '1234567'
+        expected-output: The equivalent time in hours:minutes:seconds = 342:56:7
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE14 Test
+      id: ch02pe14-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE14 Test
+        setup-command: g++ CH02PE14.cpp -o test
+        command: "./test"
+        input: '40'
+        expected-output: |-
+          Hard drive size = 40 GB
+          Actual hard drive storage capacity = 37.2529 GB
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE22 Test
+      id: ch02pe22-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE22 Test
+        setup-command: g++ CH02PE22.cpp -o test
+        command: "./test"
+        input: '50'
+        expected-output: The number of bags needed to hold a metric ton of rice is
+          approximately 44
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE24 Test 1
+      id: ch02pe24-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE24 Test 1
+        setup-command: g++ CH02PE24.cpp -o test
+        command: "./test"
+        input: '12'
+        expected-output: |-
+          Frame length: 3.6
+          Frame width: 2.4
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: CH02PE24 Test 2
+      id: ch02pe24-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH02PE24 Test 2
+        setup-command: g++ CH02PE24.cpp -o test
+        command: "./test"
+        input: '5'
+        expected-output: |-
+          Frame length: 1.5
+          Frame width: 1
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH02PE02-TEST_RESULTS: "${{steps.ch02pe02-test.outputs.result}}"
+        CH02PE04-TEST_RESULTS: "${{steps.ch02pe04-test.outputs.result}}"
+        CH02PE06-TEST_RESULTS: "${{steps.ch02pe06-test.outputs.result}}"
+        CH02PE10-TEST_RESULTS: "${{steps.ch02pe10-test.outputs.result}}"
+        CH02PE12-TEST-1_RESULTS: "${{steps.ch02pe12-test-1.outputs.result}}"
+        CH02PE12-TEST-2_RESULTS: "${{steps.ch02pe12-test-2.outputs.result}}"
+        CH02PE14-TEST_RESULTS: "${{steps.ch02pe14-test.outputs.result}}"
+        CH02PE22-TEST_RESULTS: "${{steps.ch02pe22-test.outputs.result}}"
+        CH02PE24-TEST-1_RESULTS: "${{steps.ch02pe24-test-1.outputs.result}}"
+        CH02PE24-TEST-2_RESULTS: "${{steps.ch02pe24-test-2.outputs.result}}"
+      with:
+        runners: ch02pe02-test,ch02pe04-test,ch02pe06-test,ch02pe10-test,ch02pe12-test-1,ch02pe12-test-2,ch02pe14-test,ch02pe22-test,ch02pe24-test-1,ch02pe24-test-2
